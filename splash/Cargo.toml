@@ -1,0 +1,17 @@
+[package]
+name = "true-hulls-splash"
+version = "1.0.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+# A VISE plugin: target\release\true_hulls_splash.dll is installed as plugins\true_hulls_splash.asi.
+# No dependencies.
+[lib]
+name = "true_hulls_splash"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = 2
