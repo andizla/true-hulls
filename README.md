@@ -4,7 +4,7 @@ Boats that handle like boats, for Grand Theft Auto VI. True Hulls is a Luau scri
 
 Floor it and the bow rises, the boat climbs over its own bow wave, then levels out and planes. Let go of the throttle and it keeps gliding for a while before it settles back into the water.
 
-All 32 boats in the game are supported. 21 have their own values, 20 of them tuned by hand in the game. You can change every value for every type of boat.
+All 29 boats in the game that have an engine are supported. 21 have their own values, 20 of them tuned by hand in the game. You can change every value for every type of boat.
 
 ## Requirements
 
@@ -49,7 +49,7 @@ The page also lets you:
 - see the boat's speed and bow angle
 - turn the mod on or off
 - reset values to default
-- spawn any of the 32 boats ahead of you
+- spawn any of the game's 32 boats ahead of you (the mod does nothing for the three without an engine: the kayak, the flamingo and the towring)
 
 The same settings are in the VISE menu under **Extensions & Custom Menus**, with plus and minus buttons instead of sliders.
 
