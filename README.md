@@ -1,79 +1,90 @@
 # True Hulls
 
-Boats that ride like boats, for Grand Theft Auto VI. A Luau script for [VISE](https://github.com/letilav0/VISE).
+Boats that handle like boats, for Grand Theft Auto VI. True Hulls is a Luau script for [VISE](https://github.com/letilav0/VISE).
 
-The bow comes up when you floor it, the boat works its way over its own bow wave, and then it settles and planes. Let go of the throttle and it carries its speed for a while before it drops back into the water.
+Floor it and the bow rises, the boat climbs over its own bow wave, then levels out and planes. Let go of the throttle and it keeps gliding for a while before it settles back into the water.
 
-It works on all 32 boats in the game. 21 of them have values of their own, 20 of those tuned by hand in the game, and you can change every value for every kind of boat.
+All 32 boats in the game are supported. 21 have their own values, 20 of them tuned by hand in the game. You can change every value for every type of boat.
 
-## What you need
+## Requirements
 
-- VISE with its menu (`vise-menu.asi`). Made and played on VISE 0.9.10. The settings page has been tried against the VISE 1.1.0 libraries outside the game, but the mod has not been played on 1.0 or 1.1 yet.
-- A runner that VISE supports. Made and played on VODKA 0.9 with game version 1.0.2.1. Other runners are not tested.
+- **VISE with its menu** (`vise-menu.asi`). Developed and played on VISE 0.9.10. The settings page has been tested outside the game against the VISE 1.1.0 libraries, but the mod has not been played on 1.0 or 1.1 yet.
+- **A runner that VISE supports.** Developed and played on VODKA 0.9 with game version 1.0.2.1. Other runners are untested.
 
-## Install
+## Installation
 
-1. Unpack the zip into the folder with your runner's `.exe`, so that `true_hulls.luau` ends up in `scripts`.
+1. Extract the zip into the folder that contains your runner's `.exe`. `true_hulls.luau` should end up in `scripts`.
 2. Start the game and get in a boat.
 
-To update, copy the new file over the old one. Your settings stay.
+**Update:** replace the old file with the new one. Your settings are kept.
 
-To remove it, delete `scripts\true_hulls.luau`. Your settings are in `scripts\.data\true_hulls.json`, which you can delete too. The mod changes no game files and no save games.
+**Uninstall:** delete `scripts\true_hulls.luau`. To remove your settings as well, delete `scripts\.data\true_hulls.json`. The mod doesn't change any game files or saves.
 
-## The first run in a boat
+## First run
 
-The extra top speed is a share of what the boat does by itself, so the mod measures that once for every kind of boat. Hold full throttle in a straight line on open water until the page no longer says "measuring its top speed". Everything else works from the start.
+Extra top speed is a percentage of the boat's own top speed, so the mod has to measure that once for each type of boat. Hold full throttle in a straight line on open water until the page stops saying "measuring its top speed". Everything else works right away.
 
 ## Settings
 
-**F3**, or **LB + D-pad right**, opens the boat page while you play. The throttle stays yours, so you can change a value at full speed and feel it. If you have set VISE's own menu to LB + D-pad right, choose another combination there, or use F3.
+Press **F3** or **LB + D-pad right** to open the boat page while you play. You keep control of the throttle, so you can change a value at full speed and feel the difference immediately. If VISE's own menu is already set to LB + D-pad right, give it another combination or use F3.
 
-In a boat you change the values for every boat of that kind. On foot you change the common ones, for the boats that have none of their own.
+In a boat, your changes apply to every boat of that type. On foot, you edit the shared values, which are used by boats without values of their own.
 
 | Setting | What it does |
 |---|---|
-| Extra top speed | Added to the boat's own top speed |
-| Bow rise from a standstill | The push up under the bow when you floor it |
-| Bow up, stern down | The bow comes up and the stern digs in before the boat planes, and again when it slows down |
-| Slower to get planing | The boat works harder to get up on the water. It always gets there |
-| Lift | A push up ahead of the middle, as a fast hull gets from the water |
-| Lift starts at | The speed where the lift starts, as a share of the boat's own top speed |
-| Bow height | How far ahead the lift pushes at speed. Below 0 the bow goes down |
-| Steadier bow | Works against the bow bobbing up and down |
-| Glide when you let go | How long a planing boat runs on without throttle |
-| Sits lower | A small push down when the boat is nearly still |
-| Lift point when slow | Where the lift pushes at low speed |
+| Extra top speed | Adds to the boat's own top speed |
+| Bow rise from a standstill | How hard the bow is pushed up when you floor it |
+| Bow up, stern down | Raises the bow and digs in the stern before the boat planes, and again as it slows down |
+| Slower to get planing | Makes the boat work harder to get on plane. It always gets there |
+| Lift | Upward push ahead of the boat's middle, like the lift a fast hull gets from the water |
+| Lift starts at | The speed where lift begins, as a percentage of the boat's own top speed |
+| Bow height | How far forward the lift acts at speed. Values below 0 lower the bow |
+| Steadier bow | Reduces bobbing at the bow |
+| Glide when you let go | How long a planing boat keeps running without throttle |
+| Sits lower | Pushes the boat down slightly when it is almost still |
+| Lift point when slow | Where the lift acts at low speed |
 
-The page also shows the boat's speed and bow angle, switches the mod off and on, puts values back to default, and has a list that spawns any of the 32 boats ahead of you.
+The page also lets you:
 
-The same settings are in the VISE menu under Extensions & Custom Menus, with plus and minus instead of sliders.
+- see the boat's speed and bow angle
+- turn the mod on or off
+- reset values to default
+- spawn any of the 32 boats ahead of you
+
+The same settings are in the VISE menu under **Extensions & Custom Menus**, with plus and minus buttons instead of sliders.
 
 ## How it works
 
-The mod changes no boat data. The top speed is the game's own call for it (`MODIFY_VEHICLE_TOP_SPEED`), and everything else is a small force on the hull each tick, only while you are at the wheel, in the water and with the engine running.
+The mod doesn't edit any boat data. Top speed is set with the game's own function, `MODIFY_VEHICLE_TOP_SPEED`. Everything else is a small force applied to the hull each tick, and only while you are at the wheel, in the water and with the engine running.
 
-When the bow rises, how far, and where the lift acts come from a table for a real 35 ft centre console. It was worked out with Savitsky's planing formulas and checked against published measurements of real boats. It is scaled by the length of each boat (the Froude number), so a small boat gets over the hump at a lower speed than a big one. Jet skis and boats that never plane, such as the pontoon, are left out of the parts that do not suit them.
+A table for a real 35 ft centre console decides when the bow rises, how far it rises and where the lift acts. The table was calculated with Savitsky's planing formulas and checked against published measurements of real boats. It is scaled to each boat's length using the Froude number, so a small boat gets on plane at a lower speed than a big one.
 
-## Known limits
+Jet skis, and boats that never plane, such as the pontoon, skip the effects that don't suit them.
 
-- Bow angles and forces are tuned by feel on top of the game's own water. This is not a simulation.
-- Another mod that changes boat top speed or handling will pull against this one.
-- For offline play. It has not been tried with any multiplayer mod.
+## Known limitations
 
-If something is wrong, open an issue with the lines that start with `true hulls:` from `vise.log`.
+- This is not a simulation. Bow angles and forces are tuned by feel on top of the game's own water.
+- Other mods that change boat top speed or handling will conflict with this one.
+- The mod is made for offline play and has not been tested with any multiplayer mod.
+
+Found a problem? Open an issue and include the lines from `vise.log` that start with `true hulls:`.
 
 ## Tests
 
-`python test/test_pure.py` runs the mod's calculations against worked values, without the game. It needs Python 3 and nothing else.
+```
+python test/test_pure.py
+```
+
+This checks the mod's calculations against worked values, without the game. It only needs Python 3.
 
 ## Credits
 
-- [VISE](https://github.com/letilav0/VISE) by letilav0 (MIT): the script extender, its menu and the page kit the settings are drawn with. None of its code is included here.
-- [OpenPlaning](https://github.com/elcf/python-openplaning) by elcf: the constants in Savitsky's formulas were read from it. None of its code is included here.
-- Measurements the table was checked against: a [15 ft Glastron](https://arxiv.org/pdf/1808.03313), two tank model studies ([1](https://www.mdpi.com/2077-1312/9/5/481), [2](https://www.mdpi.com/2077-1312/13/3/438)) and boat tests on [BoatTEST](https://boattest.com).
+- [VISE](https://github.com/letilav0/VISE) by letilav0 (MIT): the script extender, its menu and the page kit used to draw the settings. None of its code is included here.
+- [OpenPlaning](https://github.com/elcf/python-openplaning) by elcf: the source for the constants in Savitsky's formulas. None of its code is included here.
+- Measurements used to check the table: a [15 ft Glastron](https://arxiv.org/pdf/1808.03313), two tank model studies ([1](https://www.mdpi.com/2077-1312/9/5/481), [2](https://www.mdpi.com/2077-1312/13/3/438)) and boat tests from [BoatTEST](https://boattest.com).
 
 ## License
 
-[GNU AGPL 3.0](LICENSE) or later. You may use, change and share it. If you share a changed version, or run one on a server that others play on, you have to offer them its source under the same license.
+[GNU AGPL 3.0](LICENSE) or later. You may use, change and share this mod. If you share a modified version, or run one on a server that others play on, you must offer them its source code under the same license.
 
 True Hulls is a fan-made mod. It is not made or endorsed by Rockstar Games or Take-Two Interactive.
